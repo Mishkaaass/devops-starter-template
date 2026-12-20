@@ -33,17 +33,79 @@ needed in the repository; the workflow uses the scoped GitHub Actions token.
 
 ## Run locally — choose your OS
 
-| System | Native Python path | Container path |
-| --- | --- | --- |
-| Linux | [Linux](docs/linux.md) | Docker Engine + Compose v2 |
-| Windows | [Windows PowerShell / WSL 2](docs/windows.md) | Docker Desktop |
-| macOS | [Intel / Apple silicon](docs/macos.md) | Docker Desktop |
+From your cloned project, choose one path. Use an ordinary non-root account and Python 3.14 with a project-local virtual environment, or Docker. No cloud account or paid infrastructure is required.
 
-The sample is not an internet-facing service. Browse only
-http://127.0.0.1:18000/. Native Python needs a project-local venv and pinned
-packages; Docker builds an isolated image. No global pip, credentials,
-Kubernetes cluster or AWS resources are needed. Linux is the CI reference;
-Windows and macOS instructions are portable candidates, not runtime evidence.
+Choose your operating system and expand its instructions.
+
+| Linux | macOS | Windows |
+| :---: | :---: | :---: |
+| [🐧 **Linux →**](#linux) | [🍎 **macOS →**](#macos) | [🪟 **Windows →**](#windows) |
+
+### Linux
+
+<details>
+<summary><strong>🐧 Ubuntu / Debian — native Python or Docker (recommended)</strong></summary>
+
+Install Git and Python 3.14 with venv from a trusted source.
+
+```bash
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 18000
+```
+
+**Container alternative:** install and start the trusted local Docker Engine/Desktop with Compose v2, then run `docker compose up --build` instead of the Python server. Use only one route at a time.
+
+[Full Linux guide](docs/linux.md).
+
+</details>
+
+### macOS
+
+<details>
+<summary><strong>🍎 Intel / Apple Silicon — native Python or Docker Desktop</strong></summary>
+
+Install Git (Apple command-line tools) and Python 3.14 from python.org or an existing trusted Homebrew installation. In Terminal:
+
+```bash
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 18000
+```
+
+**Container alternative:** install and start the trusted local Docker Engine/Desktop with Compose v2, then run `docker compose up --build` instead of the Python server. Use only one route at a time.
+
+[Full macOS guide](docs/macos.md).
+
+</details>
+
+### Windows
+
+<details>
+<summary><strong>🪟 Windows 10 / 11 — PowerShell, Docker Desktop or WSL 2</strong></summary>
+
+Install Git for Windows and Python 3.14 from python.org. In PowerShell:
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 18000
+```
+
+**Container alternative:** install and start the trusted local Docker Engine/Desktop with Compose v2, then run `docker compose up --build` instead of the Python server. Use only one route at a time.
+
+Use Linux containers in Docker Desktop; for Bash and Linux-specific integrations use Ubuntu WSL 2. No global PowerShell execution-policy change is required.
+
+[Full Windows guide](docs/windows.md).
+
+</details>
+
+### Open the app
+
+Open **[http://127.0.0.1:18000/](http://127.0.0.1:18000/)** and stop with `Ctrl+C`. The sample is not an internet-facing service. Never use global pip or expose it publicly. Linux/amd64 is the CI reference; macOS and Windows recipes are not independent runtime certification.
 
 ## Delivery lifecycle
 
