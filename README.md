@@ -6,6 +6,18 @@ The sample is a deliberately small stateless FastAPI service. Replace it with
 your project and keep the safety gates; do not claim the sample tests prove
 a new application's behavior.
 
+<sub><strong>Technology stack</strong></sub>
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)](app/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)](app/main.py)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)](compose.yaml)
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)](.github/workflows/)
+[![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)](tests/)
+[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat)](requirements-browser.txt)
+[![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=flat)](scripts/scan-image.sh)
+[![Gitleaks](https://img.shields.io/badge/Gitleaks-D64B4B?style=flat)](.github/workflows/ci.yml)
+[![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-00549E?style=flat&logo=owasp&logoColor=white)](.github/workflows/ci.yml)
+
 ## Create a new project
 
 After the template has been verified and enabled in GitHub, select **Use this
