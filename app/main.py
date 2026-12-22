@@ -42,7 +42,8 @@ class Message(BaseModel):
 async def home():
     return (
         "<!doctype html><html lang='en'><title>Starter</title>"
-        "<h1>Starter ready</h1></html>"
+        "<h1>Starter ready</h1>"
+        "<footer><small>Developed by Moshe Bogo</small></footer></html>"
     )
 
 
